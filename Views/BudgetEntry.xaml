@@ -1,0 +1,107 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MobileBudgetApp.Views.BudgetEntry"
+             BackgroundColor="#F4F4F4">
+
+    <StackLayout Padding="20" Spacing="20" VerticalOptions="CenterAndExpand">
+
+        <!-- Header Label -->
+        <Label 
+            Text="Enter your monthly budget"
+            FontSize="24"
+            FontAttributes="Bold"
+            TextColor="#1D1D1D"
+            HorizontalOptions="Center" />
+
+        <!-- Month Selection -->
+        <Label 
+            Text="Select a Month:" 
+            FontSize="18"
+            TextColor="#333333"
+            HorizontalOptions="Center" 
+            VerticalOptions="Start" />
+
+        <Picker x:Name="MonthPicker"
+                Title="Choose a month"
+                SelectedIndexChanged="monthPicker_SelectedIndexChanged"
+                Margin="0,10"
+                BackgroundColor="White"
+                TextColor="#333333">
+            <Picker.Items>
+                <x:String>January</x:String>
+                <x:String>February</x:String>
+                <x:String>March</x:String>
+                <x:String>April</x:String>
+                <x:String>May</x:String>
+                <x:String>June</x:String>
+                <x:String>July</x:String>
+                <x:String>August</x:String>
+                <x:String>September</x:String>
+                <x:String>October</x:String>
+                <x:String>November</x:String>
+                <x:String>December</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <!-- Year Selection -->
+        <Label 
+            Text="Select Year" 
+            FontSize="18"
+            TextColor="#333333"
+            HorizontalOptions="Center" 
+            VerticalOptions="Start" />
+
+        <Picker x:Name="YearPicker"
+                SelectedIndexChanged="YearPicker_SelectedIndexChanged"
+                Margin="0,10"
+                BackgroundColor="White"
+                TextColor="#333333">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:Int32}">
+                    <x:Int32>2020</x:Int32>
+                    <x:Int32>2021</x:Int32>
+                    <x:Int32>2022</x:Int32>
+                    <x:Int32>2023</x:Int32>
+                    <x:Int32>2024</x:Int32>
+                    <x:Int32>2025</x:Int32>
+                    <x:Int32>2026</x:Int32>
+                    <x:Int32>2027</x:Int32>
+                    <x:Int32>2028</x:Int32>
+                    <x:Int32>2029</x:Int32>
+                    <x:Int32>2030</x:Int32>
+                    <x:Int32>2031</x:Int32>
+                    <x:Int32>2032</x:Int32>
+                    <x:Int32>2033</x:Int32>
+                    <x:Int32>2034</x:Int32>
+                    <x:Int32>2035</x:Int32>
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+
+        <!-- Budget Input -->
+        <Label 
+            Text="Enter your budget:" 
+            FontSize="18"
+            TextColor="#333333"
+            HorizontalOptions="Center" 
+            VerticalOptions="Start" />
+
+        <Entry x:Name="AmountEntry" 
+               Placeholder="Enter your budget"
+               Keyboard="Numeric"
+               BackgroundColor="White"
+               TextColor="#333333"
+               Margin="0,10" />
+
+        <!-- Save Button -->
+        <Button x:Name="SaveBudgetButton" 
+                Text="Save Budget" 
+                Clicked="SaveBudgetButton_Clicked"
+                BackgroundColor="#4CAF50"
+                TextColor="White"
+                Padding="15"
+                CornerRadius="8" 
+                HorizontalOptions="Center" />
+
+    </StackLayout>
+</ContentPage>

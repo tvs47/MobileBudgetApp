@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MobileBudgetApp.Views.AllBudgetsPage"
+             Title="All Monthly Budgets">
+
+    <Grid>
+        <CollectionView x:Name="budgetCollection"
+                 ItemsSource="{Binding Budgets}"
+                 Margin="20"
+                 SelectionMode="Single"
+                 SelectionChanged="budgetCollection_SelectionChanged">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="5" BorderColor="Gray" CornerRadius="5" BackgroundColor="LightBlue" >
+                        <StackLayout Orientation="Horizontal" Spacing="10">
+                            <Label Text="{Binding year}" FontSize="18" Grid.Column="0" TextColor="Black" />
+                            <Label Text="{Binding month}" FontSize="18" Grid.Column="1" TextColor="Black" />
+                            <Label Text="{Binding amount}" FontSize="18" Grid.Column="2"  TextColor="Black" />
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

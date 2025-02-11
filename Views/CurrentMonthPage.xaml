@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MobileBudgetApp.Views.CurrentMonthPage"
+             xmlns:model="clr-namespace:MobileBudgetApp.Models"
+             xmlns:controller="clr-namespace:MobileBudgetApp.Controllers"
+             Title="Current Month Details">
+    <VerticalStackLayout>
+        <StackLayout Orientation="Horizontal" VerticalOptions="Center" HorizontalOptions="StartAndExpand">
+            <Label 
+        Text="{Binding Month}" 
+        VerticalOptions="Center" 
+        HorizontalOptions="Start" 
+        Padding="10"/>
+
+            <Label 
+        Text="{Binding Year}" 
+        VerticalOptions="Center" 
+        HorizontalOptions="Start" 
+        Padding="10"/>
+        </StackLayout>
+
+        <StackLayout Orientation="Horizontal" Spacing="5">
+            <Label Text="Monthly Budget:" HorizontalOptions="Center" TextColor="Black" />
+            <Label Text="{Binding MonthlyBudgetAmount, StringFormat='${0:N2}'}" TextColor="Black" />
+
+            <Button 
+                x:Name="SetBudgetButton"
+                Text="Set Budget"
+                Clicked="SetBudgetButton_Clicked" HorizontalOptions="Center" Margin="10">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                             Binding="{Binding isButtonVisible}"
+                             Value="True">
+                        <Setter Property="IsVisible" Value="True" />
+                    </DataTrigger>
+
+                    <DataTrigger TargetType="Button"
+                             Binding="{Binding isButtonVisible}"
+                             Value="False">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+
+                </Button.Triggers>
+            </Button>
+
+        </StackLayout>
+
+        <StackLayout Orientation="Horizontal" Spacing="5">
+            <Label Text="Total Expenses" HorizontalOptions="Center" TextColor="Black" />
+            <Label Text="{Binding TotalExpense, StringFormat='${0:N2}'}" TextColor="Black" />
+        </StackLayout>
+        
+        <Label 
+        Text="Expense Details" 
+        VerticalOptions="Center" 
+        FontSize="Subtitle"
+        HorizontalOptions="Start" 
+        Padding="10"/>
+
+        <Grid>
+            <CollectionView x:Name="ExpensesByMonthCollection"
+         ItemsSource="{Binding Expenses}"
+         Margin="20"
+         SelectionMode="Single">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" Margin="5" BorderColor="Gray" CornerRadius="5" BackgroundColor="LightBlue" >
+                            <StackLayout Orientation="Vertical" Spacing="10">
+                                <!-- Label for Name -->
+                                <StackLayout Orientation="Horizontal" Spacing="5">
+                                    <Label Text="Name:" FontSize="18" TextColor="Black" />
+                                    <Label Text="{Binding Name}" FontSize="18" TextColor="Black" />
+                                </StackLayout>
+                                <!-- Label for Amount -->
+                                <StackLayout Orientation="Horizontal" Spacing="5">
+                                    <Label Text="Amount:" FontSize="18" TextColor="Black" />
+                                    <Label Text="{Binding Amount, StringFormat='${0:N2}'}" FontSize="18" TextColor="Black" />
+                                </StackLayout>
+                                <!-- Label for Category -->
+                                <StackLayout Orientation="Horizontal" Spacing="5">
+                                    <Label Text="Category:" FontSize="18" TextColor="Black" />
+                                    <Label Text="{Binding Category}" FontSize="18" TextColor="Black" />
+                                </StackLayout>
+                                <!-- Label for Date -->
+                                <StackLayout Orientation="Horizontal" Spacing="5">
+                                    <Label Text="Date:" FontSize="18" TextColor="Black" />
+                                    <Label Text="{Binding Date}" FontSize="18" TextColor="Black" />
+                                </StackLayout>
+                                <!-- Label for Description -->
+                                <StackLayout Orientation="Horizontal" Spacing="5">
+                                    <Label Text="Description:" FontSize="18" TextColor="Black" />
+                                    <Label Text="{Binding Description}" FontSize="18" TextColor="Black" />
+                                </StackLayout>
+                            </StackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+    </VerticalStackLayout>
+
+</ContentPage>
