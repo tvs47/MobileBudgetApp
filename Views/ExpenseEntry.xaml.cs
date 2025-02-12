@@ -43,30 +43,37 @@ public partial class ExpenseEntry : ContentPage
         BindingContext = expenseModel;
     }
 
-    private async void SaveExpenseButton_Clicked(object sender, EventArgs e)
+    private string getExpenseFileName(string expenseYear, string expenseMonth)
     {
-
-      
+        string fileName = string.Empty;
 
         if (BindingContext is Models.Expense expense)
         {
-            var json = JsonSerializer.Serialize(expense);
-            File.WriteAllText(expense.FileName, json);
+            fileName = expense.FileName;
         }
 
+        else
+        {
+
+            var foldername = Path.Combine(FileSystem.AppDataDirectory, expenseYear, expenseMonth);
+            if (!Directory.Exists(foldername))
+            {
+                Directory.CreateDirectory(foldername);
+            }
+            fileName = Path.Combine(foldername, $"{Path.GetRandomFileName()}.expense.txt");
+
+        }
+
+        return fileName;
+    }
+
+    private async void SaveExpenseButton_Clicked(object sender, EventArgs e)
+    {
         var selectedDate = DatePicker.Date;
         var expenseYear = selectedDate.Year.ToString();
         var expenseMonth = selectedDate.ToString("MMMM");
 
-        var foldername = Path.Combine(FileSystem.AppDataDirectory, expenseYear, expenseMonth);
-
-        if (!Directory.Exists(foldername))
-        {
-            Directory.CreateDirectory(foldername);
-        }
-        var fileName = Path.Combine(foldername, $"{Path.GetRandomFileName()}.expense.txt");
-
-        var fileCreationTime = DateTime.Now.ToString("yyyyMMdd");
+        string fileName = getExpenseFileName(expenseYear, expenseMonth);
 
         var newExpense = new Expense
         {
@@ -80,6 +87,7 @@ public partial class ExpenseEntry : ContentPage
 
         var content = JsonSerializer.Serialize(newExpense);
         File.WriteAllText(fileName, content);
+        
         await Shell.Current.GoToAsync("..");
        
     }

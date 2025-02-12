@@ -37,7 +37,7 @@ public partial class ViewMonthlyExpenses : ContentPage
         }
     }
 
-    public ViewMonthlyExpenses()
+    public ViewMonthlyExpenses()  
 	{
 		InitializeComponent();
         Year = DateTime.Now.Year.ToString();
